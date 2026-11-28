@@ -82,4 +82,3 @@ def get_customer_risk_profile(user_id):
     }
 
 
-# tut 63

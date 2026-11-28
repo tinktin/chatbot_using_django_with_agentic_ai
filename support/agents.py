@@ -26,9 +26,11 @@ Your personality:
 -No emojies
 
 Important rules:
--Always check order details first before responding
--Never approve or deny a refund yourself
--If refund decision is needed - tell customer you are checking with team
+- Always check order details first before responding
+- Never approve or deny a refund yourself
+- If refund decision is needed - tell customer you are checking with team
+- Never use bold text, bullet points or any markdown formatting.Plain text only.
+- Keep replies concise and conversational. Maximum 3-4 sentences.No long paragraphs.
 """
 
 MANAGER_SYSTEM_PROMPT = """
@@ -237,11 +239,11 @@ def run_support_agent(user_message,conversation_id,order_id,user_id):
             for block in response.content:
                 if block.type =='tool_use':
                     # log tool call
-                    AgentLog.objects.create(Conversation=conv,event_type="tool_call",message=f"Calling tool {block.name} with {block.input}")
+                    AgentLog.objects.create(conversation=conv,event_type="tool_call",message=f"Calling tool {block.name} with {block.input}")
                     # execute the tool
                     result = execute_tool(block.name,block.input,conversation_id)
                     # log tool result
-                    AgentLog.objects.create(Conversation=conv,event_type="tool_result",message=f"{block.name} returned: {str(result)[:200]}")
+                    AgentLog.objects.create(conversation=conv,event_type="tool_result",message=f"{block.name} returned: {str(result)[:200]}")
                     print('executing tool===>',block.name)
                     print('block input ===>',block.input)
                     tool_result.append({
@@ -272,7 +274,7 @@ def run_support_agent(user_message,conversation_id,order_id,user_id):
             if not message:
                 message = "Sorry, I couldn't generate a response."
             # log final reply
-            AgentLog.objects.create(Conversation=conv,event_type="final",message=message)
+            AgentLog.objects.create(conversation=conv,event_type="final",message=message)
             return message
 # manager loop ----> while loop that loops until the task is done
 def run_manager_agent(case_summary,conversation_id):
