@@ -368,7 +368,7 @@
     const input = document.getElementById("chat-input");
     const message = input.value.trim();
 
-    console.log("message===>",message);
+    
 
 
     // don't send empty message.
@@ -394,7 +394,7 @@
       input.disabled = false;
       input.focus();
      }catch(error){
-      console.error("Error",error)
+      
       appendMessage("Sorry,something went wrong","agent")
       input.disabled = false;
       input.focus();

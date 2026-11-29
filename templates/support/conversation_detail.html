@@ -82,6 +82,36 @@
         </div>
       </div>
       <script>
+        function appendLog(type,message){
+          const agentActivity = document.getElementById("agent-activity");
+          const time = new Date().toLocaleTimeString([]);
+
+          agentActivity.insertAdjacentHTML("beforeend",
+            `<div>
+              <div class="d-flex align-items-center gap-2 mb-1">
+              <span class="badge bg-success" style="font-size:10px;">${type}</span>
+              <span class="text-muted" style="font-size:11px;">${time}</span>
+              </div>
+              <p class="mb-0 text-muted" style="font-size:12px;">${message}</p>
+              </div>
+            `
+          );
+          agentActivity.scrollTop = agentActivity.scrollHeight;
+
+        }
+        const conversationId = {{ conversation.id }};
+        
+        const source = new EventSource(`/support/dashboard/stream/${conversationId}/`);
+        
+        source.onmessage = (e)=>{
+          const event = JSON.parse(e.data);
+          if(event.type == "done"){
+            return;
+          }
+          appendLog(event.type,event.message);
+        }
+   
+
         document.addEventListener("DOMContentLoaded",function(){
           const chatTranscript = document.getElementById("chat-transcript");
           const agentActivity = document.getElementById("agent-activity")

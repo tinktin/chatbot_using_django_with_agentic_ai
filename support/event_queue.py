@@ -5,12 +5,12 @@ subscribers = {} # {25:[queue_1,queue_2],24:[queue_3],26:[]}
 
 
 def subscribe(conversation_id):
-    q = queue.queue() # create an empty queue for this browser tab
+    q = queue.Queue() # create an empty queue for this browser tab
     
     if conversation_id not in subscribers:
         subscribers[conversation_id] = []
     subscribers[conversation_id].append(q)
-    return queue
+    return q
 
 def unsubscribe(conversation_id,q):
     if conversation_id in subscribers:
