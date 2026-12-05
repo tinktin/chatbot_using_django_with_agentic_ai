@@ -7,6 +7,7 @@ from .models import Conversation,Messages
 from orders.models import Order
 from django.contrib.admin.views.decorators import staff_member_required
 from .event_queue import subscribe,unsubscribe
+from .event_queue import publish,DONE
 
 # Create your views here.
 def chat(request,order_id):
@@ -19,6 +20,12 @@ def chat(request,order_id):
 
         conversation, created = Conversation.objects.get_or_create(user=request.user,order=order)
         Messages.objects.create(conversation=conversation,role='user',content=user_message)
+
+        event = {"type":"user_message","message":user_message,"name":request.user.first_name}
+        publish(conversation.id,event)
+
+
+
         # send user message and conversation to LLM
         reply = run_support_agent(user_message,conversation.id,order.id,request.user.id)
         #store the LLM reply
