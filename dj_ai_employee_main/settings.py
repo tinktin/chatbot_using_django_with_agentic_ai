@@ -151,3 +151,8 @@ LOGIN_URL = '/login/'
 ANTHROPIC_API_KEY=config("ANTHROPIC_API_KEY")
 ANTHROPIC_MODEL=config("ANTHROPIC_MODEL")
 STATICFILES_STORAGE = 'whitenoise.storage.StaticFilesStorage'
+
+
+CSRF_TRUSTED_ORIGINS = {
+    "https://chatbotusingdjangowithagenticai-production.up.railway.app"
+}
