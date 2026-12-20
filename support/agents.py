@@ -1,6 +1,6 @@
 from anthropic import Anthropic
 from django.conf import settings
-from .tools import get_order_details,get_refund_history,check_delivery_status,get_customer_risk_profile
+from .tools import get_order_details,get_refund_history,check_delivery_status,get_customer_risk_profile,search_knowledge_base
 from .models import Conversation,Messages,AgentLog
 from .event_queue import publish,DONE
 
@@ -146,7 +146,23 @@ SUPPORT_TOOLS = [
                         },
                         "required":["case_summary"]
                     }
+                },
+
+                {
+                    "name":"search_knowledge_base",
+                    "description": "Search CoolBreeze AC company documents including refund policy, warranty policy, and product FAQs. use this when customer asks about company policies, warranty policies, warranty coverage, warranty claims , refund eligibility, or any general product information that requires accurate company documentation. ",
+                    "input_schema":{
+                        "type":"object",
+                        "properties":{
+                            "query":{
+                                "type":"string",
+                                "description":"The search query to find relevant information from company documents. Be specific - for example 'refund eligibility within 30 days' instead of just saying refund." 
+                            }
+                        },
+                        "required":["query"]
+                    }
                 }
+
             ]
 
 
@@ -209,7 +225,8 @@ def execute_tool(tool_name,tool_input,conversation_id=None):
     if tool_name == "get_customer_risk_profile":
         return get_customer_risk_profile(tool_input['user_id'])
 
-
+    if tool_name == "search_knowledge_base":
+        return search_knowledge_base(tool_input["query"])
 # agent loop ----> while loop that loops until the task is done
 
 def run_support_agent(user_message,conversation_id,order_id,user_id):
