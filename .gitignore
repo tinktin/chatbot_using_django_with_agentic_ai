@@ -175,4 +175,5 @@ cython_debug/
 
 
 
+# ChromaDB vector database
 chroma_db/
